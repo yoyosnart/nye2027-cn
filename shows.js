@@ -311,7 +311,7 @@ const nhk = {
  sub:"Mrs. GREEN APPLE、MISIA、YOASOBI、Ado",
  event:"第77回 NHK 紅白歌合戰 · 企鵝直播間 10208625",
  guests:"主持：堺雅人、二宮和也、芦田愛菜｜Mrs. GREEN APPLE、MISIA、YOASOBI、Ado、Vaundy、L'Arc-en-Ciel、ILLIT、サカナクション、稻葉浩志、中島みゆき、福山雅治、乃木坂46、AKB48、SixTONES、King & Prince、FRUITS ZIPPER、CUTIE STREET、Aぇ! group、ちいかわ特別企劃",
- note:"日本時間 19:20–23:45（台灣 18:20–22:45）。若內嵌畫面受平台限制，請點「另開企鵝直播 ↗」直接觀看。",
+ note:"日本時間 19:20–23:45（台灣 18:20–22:45）。企鵝直播未提供純播放器嵌入頁，點選將另開官方直播間觀看。",
  ref:"https://www.qie.tv/10208625",
  slots:[
   ["18:20","紅白前半場","開場組曲、Aぇ! group、CUTIE STREET、FRUITS ZIPPER、ちいかわ特別企劃等"],

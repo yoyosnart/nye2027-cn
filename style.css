@@ -3,14 +3,14 @@
 :root{--accent:#ff3295;--pink:#ff3295;--line:#403251;--muted:#c2b6d4;--dark:#0e0a17;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0 auto;max-width:1480px;padding:0 20px;background:#09060f;color:#fff;font:16px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+body{margin:0 auto;max-width:1480px;padding:0 20px;background:#09060f;color:#fff;font:500 16px/1.5 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
 h1,h2,p{margin:0}
 button,a,input{font:inherit;color:inherit;touch-action:manipulation}
 button,a{cursor:pointer}
 button{border:1px solid var(--line);background:var(--dark);min-height:44px;padding:0 13px}
 button:hover,a:hover{border-color:#fff;color:white}
 :focus-visible{outline:3px solid white;outline-offset:2px}
-h1,h2,button,.actions a,b,strong,#alert{font:900 16px/1.25 Heavy,"Microsoft JhengHei",sans-serif}
+h1,h2,button,.actions a,b,strong,#alert{font:900 16px/1.25 "Noto Sans TC",Heavy,"Microsoft JhengHei",sans-serif}
 #lasers{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 header,.row,.clock,.tools>div,.actions,#extra{display:flex;align-items:center;justify-content:space-between;gap:8px}
 header{padding:26px 0 18px;flex-wrap:wrap;align-items:baseline}
@@ -46,7 +46,7 @@ time,#bar button[data-at]:not([data-at=""]){font:400 21px/1 Neon,monospace}
 #bar button[data-at]:not([data-at=""]){font-size:18px}
 #bar button[aria-pressed=true]{background:white;color:#090413;border-color:white}
 #pads{display:grid;gap:14px;background:#030105;padding:10px 6px;box-shadow:0 24px 52px #000a}
-.group-title{margin:0 0 6px;padding:0 4px;font:900 15px/1.3 Heavy,"Microsoft JhengHei",sans-serif;color:var(--muted);letter-spacing:.04em}
+.group-title{margin:0 0 6px;padding:0 4px;font:900 15px/1.3 "Noto Sans TC",Heavy,"Microsoft JhengHei",sans-serif;color:var(--muted);letter-spacing:.04em}
 .pad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .pad{display:grid;align-content:space-between;min-height:clamp(100px,12.5vh,123px);padding:10px 14px;text-decoration:none;background:#140f20;color:color-mix(in srgb,var(--c) 48%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 36px -5px color-mix(in srgb,var(--c) 45%,transparent)}
 .pad:last-child:nth-child(odd){grid-column:1/-1}
