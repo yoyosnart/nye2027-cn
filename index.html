@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09060f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>2027 跨年直播遙控器 · 台／中／日／韓跨年</title>
+<meta name="description" content="一起倒數迎接 2027！單頁切換台東跨年、B 站最美的夜、NHK 紅白歌合戰、企鵝妹 Jinnytty、韓國 KBS／光化門／釜山、衛視晚會、日本歌手、hololive 與世界煙火。">
+<meta property="og:title" content="2027 跨年直播遙控器 · 台／中／日／韓跨年">
+<meta property="og:description" content="全部跨年直播集中一頁：台東跨年、Bilibili 最美的夜、NHK 紅白、企鵝妹 Jinnytty、KBS LIGHT NOW、hololive 與世界煙火，一鍵分享給朋友。">
+<meta property="og:url" content="https://yoyosnart.github.io/nye2027-cn/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff3295'/%3E%3Cpath fill='black' d='M12 8L24 16L12 24Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="shows.js"></script>
+<script defer src="remote.js"></script>
+<script defer src="lights.js"></script>
+</head>
+<body>
+<canvas id="lasers" aria-hidden="true"></canvas>
+<header><h1>2027跨年直播遙控器</h1>
+<div class="clock"><span id="caption">距離 2027 還有</span><time id="clock"></time></div></header>
+<main>
+<div class="desk">
+<section id="view" aria-label="直播畫面">
+<div id="screen">
+<button id="start"><canvas width="144" height="81" id="led" aria-hidden="true"></canvas>
+<span id="prompt"></span></button>
+<div id="player" hidden></div>
+</div>
+<div id="panel">
+<div class="row"><b id="station"></b><time id="time"></time></div>
+<h2 id="title"></h2>
+<div id="event"></div>
+<p id="progress" hidden></p>
+<p id="detail"></p>
+<div class="actions">
+<button id="visit">播放這台</button>
+<button id="stop" hidden>關掉直播</button>
+<a id="open" hidden target="_blank" rel="noopener">另開直播頁 ↗</a>
+<button id="more">節目單</button>
+<button id="share">分享這台</button>
+
+</div>
+</div>
+</section>
+<section id="remote" aria-label="選台遙控器">
+<div id="bar" role="group" aria-label="選擇時間"></div>
+<div id="pads"></div>
+<div class="row tools"><span id="tip"></span><div><button id="notify" aria-pressed="true">關煙火提醒</button> <button id="light" aria-pressed="true">關燈光</button> <button id="beat" aria-pressed="false">放節拍</button></div></div>
+</section>
+</div>
+<section id="plan">
+<div class="row"><h2 id="heading">整晚時間表</h2><label><input type="search" placeholder="搜尋歌手、節目或頻道" aria-label="搜尋歌手、節目或頻道" id="search"></label></div>
+<p id="legend"></p>
+<div id="list"></div>
+</section>
+</main>
+<footer>
+<p>2026 年 12 月 31 日至 2027 年 1 月 1 日 · 台灣與北京時間（UTC+8） · 日韓活動時間已換算</p>
+<p>色塊依公布時程亮起，沒有即時偵測串流。實際演出及結束時間依各台為準。各台仍可能受地區、帳號及瀏覽器自動播放設定限制。</p>
+<p>介面參考 <a href="https://nye2027-party.pages.dev/" target="_blank" rel="noopener">2027 跨年直播遙控器</a>，世界煙火沿用原站的單場連結。晚會資料參考 <a href="https://www.thepaper.cn/newsDetail_forward_34823824" target="_blank" rel="noopener">澎湃新聞</a>、<a href="https://jm.bendibao.com/news/20261224/21070.shtm" target="_blank" rel="noopener">本地寶</a>及各台官方直播頁。</p>
+</footer>
+<dialog aria-labelledby="dlgTitle"><div class="row"><b id="dlgTitle"></b><button id="close" aria-label="關閉">×</button></div><div id="contents"></div></dialog>
+<aside id="alert" role="alert" hidden></aside>
+</body></html>
