@@ -127,7 +127,7 @@ function renderPlan(){
   <time>${s.world?"<span>"+s.date+"</span>":""}${s.time}</time>
   <section><b>${s.num} ${s.jp||s.kr||s.world?s.title:s.station}</b><span>${s.jp||s.kr?s.station:s.world?s.event:s.title}</span></section>
   <div>${s.world?s.sub:s.guests}<span>${spill(s)||s.event}</span>${totalCount?'<button class="program" data-program="'+(s.num-1)+'">節目單 · '+totalCount+' 組</button>':""}</div>
-  <button data-i="${s.num-1}">${s.url?"前往 · "+s.provider+" ↗":"播放 · "+(s.room?"B 站":s.provider)}</button></div>`;
+  <button data-i="${s.num-1}">播放 · ${s.room?"B 站":s.provider}</button></div>`;
  }).join("")||'<p style="padding:16px">沒有符合的節目，試試其他關鍵字。</p>';
 }
 $("search").oninput=renderPlan;
@@ -140,12 +140,13 @@ function showPanel(s){
  $("event").textContent=s.event;
  $("detail").textContent=[spill(s),s.world?"台灣時間 · "+s.sub:s.sub,s.note].filter(Boolean).join("　");
  $("visit").hidden=playing;
- $("visit").textContent=s.url?"前往"+s.provider+"觀看 ↗":"播放這台";
+ $("visit").textContent="播放這台";
  $("more").hidden=!s.acts&&!s.run;
  $("more").textContent="節目單";
- $("open").hidden=true;
+ $("open").hidden=!s.url;
+ if(s.url){$("open").href=s.url;$("open").textContent="另開"+s.provider+" ↗"}
  updateAct();
- $("prompt").textContent=(s.url?"點選另開"+s.provider+" ↗":"點選播放")+" · "+s.title;
+ $("prompt").textContent="點選播放 · "+s.title;
  $("stop").hidden=!playing;
  $("start").hidden=playing;
  $("player").hidden=!playing;
@@ -158,20 +159,13 @@ function stopPlayer(){
 function choose(s,fromTable=false){
  if(preview!==null){preview=null;buildBar()}
  $("player").replaceChildren();
- if(s.url){
-  playing=false;
-  showPanel(s);paintPads();
-  try{history.replaceState(null,"","#"+s.num)}catch{}
-  window.open(s.url,"_blank","noopener");
-  return;
- }
  playing=true;
  const frame=document.createElement("iframe");
  frame.title=s.title+" · "+s.station;
  frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
  frame.allowFullscreen=true;
  frame.referrerPolicy="strict-origin-when-cross-origin";
- frame.src=s.room?"https://www.bilibili.com/blackboard/live/live-activity-player.html?cid="+s.room+"&quality=0&autoplay=1&mute=0":"https://www.youtube.com/embed/"+s.youtube+"?playsinline=1&autoplay=1&rel=0";
+ frame.src=s.url?s.url:s.room?"https://www.bilibili.com/blackboard/live/live-activity-player.html?cid="+s.room+"&quality=0&autoplay=1&mute=0":"https://www.youtube.com/embed/"+s.youtube+"?playsinline=1&autoplay=1&rel=0";
  $("player").append(frame);
  if($("beat").getAttribute("aria-pressed")==="true")$("beat").click();
  showPanel(s);paintPads();
